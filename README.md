@@ -1,66 +1,36 @@
-# Service Desk ML: �ண��� ����㧪� � �᪠ ����襭�� SLA
+# Service Desk ML
 
-�祡�� end-to-end �஥�� �� ������� ���饭�� �孨�᪮� �����প�. �஥�� �����뢠�� ����� ���� �� <��吝��> ⠡���� �� �ࠢ����� ������� ॣ��ᨨ � �����䨪�樨.
+[Русский](#русский) · [English](#english)
 
-> ����� ᨭ���᪨� � ���ந������� ����������� ����� ����㪮�. ������ ������᪨� ���饭��, ���ᮭ���� ����� � ����७��� ����� ࠡ�⮤�⥫�� �� �ᯮ�������.
+## Русский
 
-## �����
+Учебный проект по машинному обучению: прогнозирование трудоёмкости технической поддержки и риска нарушения SLA. Используются синтетические данные, а не реальные обращения работодателя.
 
-- �����⮢��� �����: �ய�᪨, �㡫�����, ����� � ࠧ��த�� ��⥣�ਨ;
-- ᪮�����஢��� �ਧ���� ��� ����㧪� � ᫮����� ���饭��;
-- �ண����஢��� ��㤮������ �����প� `hours_support`;
-- �業��� �� ����襭�� SLA `sla_breached`;
-- �ࠢ���� ������ �� ⮫쪮 �� ����� ���ਪ�, �� � �� �ࠪ��� �訡��.
+### Результаты
 
-## ���࠭�� १�����
-
-���ਪ� �⭮����� � 䨪�஢������ ��⮢��� ࠧ������ ᨭ���᪮�� ����� �� ����㪠.
-
-| ����� | �⮣���� ������ | �᭮��� ���ਪ� |
+| Задача | Модель | Метрики |
 |---|---|---|
-| ������� `hours_support` | HuberRegressor | MAE **15,78 �**, RMSE **22,88 �**, R? **0,850** |
-| �����䨪��� `sla_breached` | LogisticRegression, ��ண 0,585 | ROC-AUC **0,815**, F1 **0,623**, Recall **0,648** |
+| Регрессия | HuberRegressor | MAE 15,778; RMSE 22,883; R² 0,850 |
+| Классификация | LogisticRegression | ROC-AUC 0,815; F1 0,623; Recall 0,648 |
 
-������� �������� ॣ���� ����� MAE 23,03 � � R? 0,750. ������� �������᪠� ॣ���� �� ��ண� 0,5 ����� F1 0,365 � ROC-AUC 0,723.
+![Результаты классификации](assets/classification_results.png)
 
-![�ࠢ����� ������� �����䨪�樨](assets/classification_results.png)
+### Содержание
 
-## �� ॠ��������
+- [Подготовка данных](notebooks/01_data_preparation.ipynb)
+- [Обучение и оценка моделей](notebooks/02_sla_prediction.ipynb)
+- [Карточка моделей](MODEL_CARD.md)
+- [Описание данных](data/README.md)
 
-- `pandas` / `NumPy`: ������, ��㯯�஢�� � ���⪠;
-- ��ࠡ�⪠ �ய�᪮�: ������� � KNNImputer;
-- `ColumnTransformer`, `Pipeline`, one-hot encoding;
-- ���� �� ��窨 楫���� ��६�����;
-- ������஢����� train/test-ࠧ������;
-- 5-fold cross-validation � ������ ����௠ࠬ��஢;
-- LinearRegression, HuberRegressor, LogisticRegression � ��ॢ�� �襭��;
-- ������ ��ண� �����䨪�樨 �� out-of-fold �ண�����;
-- confusion matrix, ROC-�ਢ��, ������ ���⪮�;
-- permutation importance � �।��⭠� �������� �訡��.
+Применяются pandas, NumPy, scikit-learn, Pipeline, ColumnTransformer, кросс-валидация и подбор гиперпараметров.
 
-![�������� �ਧ�����](assets/model_improvements.png)
+## English
 
-## �������
+Educational machine learning project for service desk workload regression and SLA breach classification using synthetic data.
 
-```text
-.
-��� notebooks/
-�   ��� 01_data_preparation.ipynb
-�   ��� 02_sla_prediction.ipynb
-��� assets/
-�   ��� classification_results.png
-�   ��� model_improvements.png
-�   ��� regression_results.png
-�   ��� sla_by_department.png
-��� data/README.md
-��� MODEL_CARD.md
-��� requirements.txt
-```
+Reported held-out metrics: Huber regression R² = 0.850; logistic regression ROC-AUC = 0.815 and F1 = 0.623.
 
-## ��� ��ᬮ����
-
-1. ��ன� ����㪨 ��אַ �� GitHub - ���᫥��� १����� � ��䨪� ��࠭���.
-2. ��� ����୮�� ����᪠ ᮧ���� ���㦥��� Python 3.10+ � ��⠭���� ����ᨬ���:
+### Setup
 
 ```bash
 python -m venv .venv
@@ -68,13 +38,4 @@ python -m pip install -r requirements.txt
 jupyter lab
 ```
 
-## ��࠭�祭��
-
-- ����� ᨭ���᪨�, ���⮬� ���ਪ� �� ����� �業��� ����⢠ �� ॠ���� ���饭���;
-- �⤥�쭮�� production API � �����ਭ�� drift � �஥�� ���� ���;
-- ��ண �����䨪�樨 �����࠭ ��� �祡��� ���⠭����, ��� ����� ᡠ����஢��� ����� �ࠡ��뢠��� � �ய�᪨.
-
-## ����
-
-�⥯�� ����મ� - ��㤥�� ���ࠢ����� ���ଠ樮���� ������᭮��, ������: AI/ML, ��⮬�⨧��� � �ਬ������ �� � ����ࡥ����᭮��.
-
+Activate the virtual environment before installing dependencies. This is an educational prototype, not a production service. Metrics are reported from the saved project documentation and have not been independently reproduced in this update.

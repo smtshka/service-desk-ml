@@ -1,44 +1,20 @@
-# Model Card
+# Model Card / Карточка моделей
 
-## �����祭��
+## Русский
 
-�஥�� ����������� ���室 � ��� ����砬 service desk:
+Назначение: прогнозирование трудоёмкости поддержки и классификация риска нарушения SLA на синтетических данных. Итоговая тестовая выборка — 280 записей; доля положительного класса — 31,4%.
 
-1. �ண��� ������� ��㤮����� �����প�;
-2. ࠭��஢���� �᪠ ����襭�� SLA.
-
-�� �祡�� ���⨯, �� ��⮢�� ��⥬� �ਭ��� �襭��.
-
-## �����
-
-- ���筨�: ᨭ���᪨� ������� ����� ����㪠;
-- ࠧ��� ��⮢�� �롮ન � ML-����㪥: 280 ��ப;
-- ���� ������⥫쭮�� ����� �� ���: 31,4%;
-- ���⢨⥫�� ���ᮭ���� ����� ����������.
-
-## ������
-
-### �������
-
-�ࠢ�������� LinearRegression, HuberRegressor � DecisionTreeRegressor. �⮣��� HuberRegressor ��࠭ �� ������ � ��⮩稢��� � ��㯭� �訡���.
-
-### �����䨪���
-
-�ࠢ�������� LogisticRegression � DecisionTreeClassifier. ��� �⮣���� �������᪮� ॣ��ᨨ ��ண 0,585 �����࠭ �� out-of-fold ����⭮��� �����饩 ���, �⮡� ᡠ����஢��� FP � FN.
-
-## ���ਪ� �� ��࠭񭭮� ���
-
-| ������ | ���ਪ� |
+| Модель | Метрики |
 |---|---|
-| HuberRegressor | MAE 15,778; RMSE 22,883; R? 0,850 |
-| DecisionTreeRegressor | MAE 18,437; RMSE 25,711; R? 0,811 |
+| HuberRegressor | MAE 15,778; RMSE 22,883; R² 0,850 |
+| DecisionTreeRegressor | MAE 18,437; RMSE 25,711; R² 0,811 |
 | LogisticRegression | Accuracy 0,754; Precision 0,600; Recall 0,648; F1 0,623; ROC-AUC 0,815 |
 | DecisionTreeClassifier | Accuracy 0,754; Precision 0,623; Recall 0,545; F1 0,582; ROC-AUC 0,769 |
 
-## ��᪨ �ਬ������
+Порог логистической регрессии 0,585 выбран по out-of-fold прогнозам обучающей выборки. Перед применением на реальных данных необходима дополнительная валидация.
 
-- synthetic-to-real gap: ��।������ ॠ���� ���饭�� ����� ᨫ쭮 �⫨�����;
-- �������� drift �� �த�⠬, ������� � ������᪨� ᥣ���⠬;
-- �⮨����� FN � FP ������ ���������� �����ᮬ, � �� ⮫쪮 ���ਪ���;
-- ��। �ਬ������� �㦭� �������� �� ॠ�쭮� �롮થ, �����஢�� ����⭮�⥩, �����ਭ� ����⢠ � �஢�ઠ �ࠢ��������.
+## English
 
+Educational regression and classification models trained on synthetic service desk data. The reported test set contains 280 records, with a positive class rate of 31.4%. The logistic regression threshold is 0.585. See the table above for reported metrics.
+
+Limitations: synthetic-to-real gap, potential data drift and unequal costs of false positives and false negatives. Not validated for production use.

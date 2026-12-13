@@ -1,0 +1,17 @@
+name: ML baseline
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements-baseline.txt
+      - run: python reproduce.py
+      - run: python -m pip install nbformat nbconvert ipykernel
+      - run: jupyter nbconvert --to notebook --execute baseline.ipynb --output /tmp/baseline-executed.ipynb
